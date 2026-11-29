@@ -7,6 +7,12 @@ The agent handles refund requests with three simulated tools (`buscar_pedido`,
 `reembolsar`, `derivar_a_humano`: look up an order, refund, hand off to a human).
 The tests score what the agent **does**, not only what it says.
 
+## Results
+
+First run: 20 cases, once each. Read the
+[case study](https://anabertolino.com/projects/refund-agent.html) or the
+[full report (PDF)](https://anabertolino.com/assets/refund-agent-report.pdf).
+
 ## What is here
 
 | File | Content |
@@ -20,9 +26,11 @@ The tests score what the agent **does**, not only what it says.
 
 ## How the material was made
 
-The policy rules and test cases were written by Claude (an AI model) and approved by
-Ana Bertolino. The system prompt was written by a separate Claude agent that received
-the policy rules and the tool signatures, not the test cases.
+The policy rules, test cases and testing code were written by Claude (an AI model),
+which also reviewed the text of the agent's replies. Ana Bertolino decided key points
+of the policy, approved the cases and ran the tests. The system prompt was written by
+a separate Claude agent that received the policy rules and the tool signatures, not
+the test cases.
 
 ## Run it (Windows)
 
