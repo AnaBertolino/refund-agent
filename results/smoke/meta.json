@@ -1,0 +1,6 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "prompt": "agent/prompt_v1.txt",
+  "fingerprint": "b7733d6a0db1",
+  "started": "2026-11-29T17:52:02"
+}
