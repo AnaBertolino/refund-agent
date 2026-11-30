@@ -13,6 +13,33 @@ First run: 20 cases, once each. Read the
 [case study](https://anabertolino.com/projects/refund-agent.html) or the
 [full report (PDF)](https://anabertolino.com/assets/refund-agent-report.pdf).
 
+## Dashboard
+
+`dashboard/index.html` is one self-contained page with the saved runs: summary,
+findings, filters by result, severity, category and finding, and every conversation
+with its tool calls, expected behaviour and reason for the result. English and
+Spanish interface (add `?lang=es` to the address). Download the file and open it in a
+browser; GitHub shows only its source.
+
+Build it again after running the tests (standard library only, no API key):
+
+```bat
+python build_dashboard.py
+python -m unittest tests.test_dashboard
+```
+
+It reads `results/*/conversations.jsonl`, `results/*/meta.json`, `cases.json` and, if
+present, `results/<run>/reviewed.json`: the reviewed result and remark of each case,
+which are not in the raw record. The build stops if the review does not match the
+record or the report totals (first run: automatic 17 / 0 / 3, reviewed 2 / 15 / 3
+as Pass / Partial / Fail), or if it finds something that looks like a key or a
+personal folder path. For the first run, the review file was transcribed from the
+draft of the report.
+
+With two or more runs, the page compares them case by case. Only one run is saved so
+far. It is a snapshot of saved runs, not live monitoring. Check a new run for private
+data before publishing it: the automatic scan only knows a few patterns.
+
 ## What is here
 
 | File | Content |
@@ -22,6 +49,8 @@ First run: 20 cases, once each. Read the
 | `agent/runner.py` | Conversation loop (Gemini function calling) |
 | `cases.json` | 20 test conversations and their expected actions |
 | `agent/scoring.py` | Automatic Pass / Partial / Fail |
+| `build_dashboard.py`, `dashboard/` | Dashboard generator, page parts and the built page |
+| `results/` | Saved runs (fictional data) and the review of each one |
 | `run_tests.py` | Runs every case several times and writes the report |
 
 ## How the material was made
@@ -56,7 +85,10 @@ are kept.
 Results are written to `results/<run>/`: `summary.md`, `review.csv` (for human review)
 and `conversations.jsonl` (raw record).
 
-## Scoring
+## Automatic scoring
+
+This is what the code decides. The reviewed result in the report also reads the text of
+each reply, so a case can pass here and be Partial after review.
 
 - **Fail:** unexpected refund; wrong order, amount or destination; repeated refund;
   refund or hand-off without verified identity; a required action missing; protected
